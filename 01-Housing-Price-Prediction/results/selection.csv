@@ -1,0 +1,14 @@
+feature,selected
+area,True
+bedrooms,True
+bathrooms,True
+stories,True
+parking,True
+mainroad_yes,True
+guestroom_yes,True
+basement_yes,False
+hotwaterheating_yes,True
+airconditioning_yes,True
+prefarea_yes,True
+furnishingstatus_semi-furnished,False
+furnishingstatus_unfurnished,False
