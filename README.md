@@ -1,29 +1,29 @@
-# Machine Learning Projects
+# Bike-sharing demand prediction
 
-**Mohini Patil** · Python · pandas · scikit-learn · Matplotlib
+**Mohini Patil** · Multiple linear regression · Recursive feature elimination
 
-## [01 · Housing price prediction](01-Housing-Price-Prediction/)
+How closely can calendar and weather data estimate daily rentals? Average daily demand rose from 3,406 rentals in 2018 to 5,610 in 2019. A ten-feature linear model reduced mean absolute error by **58.3%** compared with always predicting the training mean.
 
-How much does a model gain from property details beyond floor area? On the same 164 held-out homes, multiple linear regression reduced mean absolute error by **33%** compared with an area-only baseline. Recursive feature elimination (RFE) reduced the number of predictors to ten with a small loss in predictive performance.
+[Executed notebook](bikes.ipynb) · [Python script](train.py) · [Data](data/day.csv) · [Metrics](results/metrics.csv) · [Coefficients](results/coefficients.csv)
 
-| Model | Features | Test R² | Mean absolute error |
+![Monthly rental demand and estimates for 220 test days](results/demand.png)
+
+## Results on 220 held-out days
+
+| Model | R² | MAE in rentals | RMSE in rentals |
 |---|---:|---:|---:|
-| Area only | 1 | 0.295 | 1,244,368 |
-| Multiple linear regression | 13 | 0.673 | 835,899 |
-| Regression with RFE | 10 | 0.652 | 873,925 |
+| Training mean | −0.002 | 1,534 | 1,902 |
+| Multiple linear regression | 0.804 | 640 | 842 |
 
-[View the executed notebook](01-Housing-Price-Prediction/housing.ipynb) · [Explore the code](01-Housing-Price-Prediction/train.py) · [Compare results](01-Housing-Price-Prediction/results/metrics.csv)
+Each dot represents a test day. Points above the diagonal indicate overestimates. The random split draws from both years, so the score measures performance on unseen days within this period. A future-year forecast would need chronological validation and weather information available in advance.
 
-![Predicted prices and residuals for the ten-feature housing model](01-Housing-Price-Prediction/results/diagnostics.png)
+## Modeling decisions
 
-## Run locally
+1. Verify 730 unique dates and confirm that casual plus registered rentals equals the target, cnt. Exclude both components to prevent leakage. Remove the row ID, raw date and redundant apparent temperature.
+2. Split into 510 training days and 220 test days with seed 100. Learn dummy categories and min-max scaling on training data.
+3. Shortlist 15 predictors using RFE. Reproduce the original case study's manual exclusions based on significance and multicollinearity checks by removing humidity and the November, December, January and July indicators.
+4. Fit the remaining ten predictors by ordinary least squares. Keep rentals in original units for error reporting. The coefficients on temperature and wind speed reflect their scaled ranges. They describe associations.
 
-From the repository root with Python 3.12, run
+## Run
 
-```bash
-python -m pip install -r requirements.txt
-cd 01-Housing-Price-Prediction
-python train.py
-```
-
-To explore the notebook interactively, run `python -m jupyter lab housing.ipynb` from the project folder.
+Install the shared dependencies from the repository root with `python -m pip install -r requirements.txt`. In this project folder run `python train.py` or open `bikes.ipynb` in Jupyter. This edition reproduces the original feature choices without rerunning the manual statistical decisions.
