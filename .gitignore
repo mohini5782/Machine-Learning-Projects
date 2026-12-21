@@ -1,7 +1,5 @@
-.venv/
-.env
-__pycache__/
+Online_Retail.csv
 .ipynb_checkpoints/
-*.pyc
-.DS_Store
-*.zip
+__pycache__/
+.venv/
+!data/Online_Retail.zip
